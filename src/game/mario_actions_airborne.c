@@ -63,6 +63,7 @@ s32 check_fall_damage(struct MarioState *m, u32 hardFallAction) {
     f32 damageHeight;
 
     fallHeight = m->peakHeight - m->pos[1];
+    CALL_EVENT(MarioHighJumpFallHeight, m, &fallHeight);
 
 #pragma GCC diagnostic push
 #if defined(__clang__)
@@ -120,7 +121,9 @@ s32 should_get_stuck_in_ground(struct MarioState *m) {
 
     if (floor != NULL && (terrainType == TERRAIN_SNOW || terrainType == TERRAIN_SAND)
         && type != SURFACE_BURNING && SURFACE_IS_NOT_HARD(type)) {
-        if (!(flags & 0x01) && m->peakHeight - m->pos[1] > 1000.0f && floor->normal.y >= 0.8660254f) {
+        f32 effectiveFall = m->peakHeight - m->pos[1];
+        CALL_EVENT(MarioHighJumpFallHeight, m, &effectiveFall);
+        if (!(flags & 0x01) && effectiveFall > 1000.0f && floor->normal.y >= 0.8660254f) {
             return TRUE;
         }
     }

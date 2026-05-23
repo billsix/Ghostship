@@ -185,6 +185,10 @@ void GhostshipMenu::AddMenuEnhancements() {
         .CVar(CVAR_CHEAT("FlyingTripleJumpHighLaunch"))
         .RaceDisable(false)
         .Options(CheckboxOptions().Tooltip("Flying triple jump launches 3x higher than normal."));
+    AddWidget(path, "Super Jump", WIDGET_CVAR_CHECKBOX)
+        .CVar(CVAR_CHEAT("SuperJump"))
+        .RaceDisable(false)
+        .Options(CheckboxOptions().Tooltip("All jumps launch 3x higher than normal."));
 }
 
 } // namespace GhostshipGui

@@ -878,6 +878,8 @@ static u32 set_mario_action_airborne(struct MarioState *m, u32 action, u32 actio
             break;
     }
 
+    CALL_EVENT(MarioHighJumpLaunch, m, action);
+
     m->peakHeight = m->pos[1];
     m->flags |= MARIO_UNKNOWN_08;
 

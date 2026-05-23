@@ -106,6 +106,30 @@ void PortEnhancements_Init() {
         *ev->launchVelocity = 246.0f;
     });
 
+    static bool sHighJumpActive = false;
+    static f32 sHighJumpStartHeight = 0.0f;
+    REGISTER_LISTENER(MarioHighJumpLaunch, EVENT_PRIORITY_NORMAL, [](IEvent* event) {
+        MarioHighJumpLaunch* ev = (MarioHighJumpLaunch*)event;
+        if (CVarGetInteger("gCheats.SuperJump", 0) == 0 ||
+            ev->action == ACT_FLYING_TRIPLE_JUMP ||
+            ev->m->vel[1] <= 0.0f) {
+            sHighJumpActive = false;
+            return;
+        }
+        sHighJumpStartHeight = ev->m->pos[1];
+        ev->m->vel[1] *= 3.0f;
+        sHighJumpActive = true;
+    });
+    REGISTER_LISTENER(MarioHighJumpFallHeight, EVENT_PRIORITY_NORMAL, [](IEvent* event) {
+        if (!sHighJumpActive || CVarGetInteger("gCheats.SuperJump", 0) == 0) {
+            return;
+        }
+        MarioHighJumpFallHeight* ev = (MarioHighJumpFallHeight*)event;
+        f32 naturalPeak = sHighJumpStartHeight + (ev->m->peakHeight - sHighJumpStartHeight) / 9.0f;
+        f32 corrected = naturalPeak - ev->m->pos[1];
+        *ev->fallHeight = corrected > 0.0f ? corrected : 0.0f;
+    });
+
     auto OnDistanceFunc = [](IEvent* event) {
         if (CVarGetInteger("gEnhancements.DisableDrawDistance", 0) == 0) {
             return;
@@ -142,6 +166,8 @@ void PortEnhancements_Register() {
     REGISTER_EVENT(SetTripleJumpAction);
     REGISTER_EVENT(FlyingActionUpdate);
     REGISTER_EVENT(FlyingTripleJumpLaunch);
+    REGISTER_EVENT(MarioHighJumpLaunch);
+    REGISTER_EVENT(MarioHighJumpFallHeight);
 
     // Register Rando Events
     REGISTER_EVENT(ItemCollected);
