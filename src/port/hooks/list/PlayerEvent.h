@@ -68,6 +68,10 @@ DEFINE_EVENT(MarioHighJumpFallHeight,
     f32* fallHeight;
 );
 
+DEFINE_EVENT(MarioAirborneActionUpdate,
+    struct MarioState* m;
+);
+
 DEFINE_EVENT(ItemCollected,
     int16_t type;
     struct MarioState* marioState;

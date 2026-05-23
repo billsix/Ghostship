@@ -177,6 +177,10 @@ void GhostshipMenu::AddMenuEnhancements() {
         .CVar(CVAR_CHEAT("PlayInDemo"))
         .RaceDisable(false)
         .Options(CheckboxOptions().Tooltip("Allows normal gameplay when a demo is playing."));
+    AddWidget(path, "Infinite Air Jumps", WIDGET_CVAR_CHECKBOX)
+        .CVar(CVAR_CHEAT("InfiniteAirJumps"))
+        .RaceDisable(false)
+        .Options(CheckboxOptions().Tooltip("Press A while airborne to jump again. Works with Super Jump."));
     AddWidget(path, "Always Fly on Triple Jump", WIDGET_CVAR_CHECKBOX)
         .CVar(CVAR_CHEAT("AlwaysFlyTripleJump"))
         .RaceDisable(false)

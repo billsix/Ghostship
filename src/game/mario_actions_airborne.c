@@ -2042,12 +2042,13 @@ s32 check_common_airborne_cancels(struct MarioState *m) {
 }
 
 s32 mario_execute_airborne_action(struct MarioState *m) {
-    u32 cancel;
+    u32 cancel = FALSE;
 
     if (check_common_airborne_cancels(m)) {
         return TRUE;
     }
 
+    CALL_CANCELLABLE_EVENT(MarioAirborneActionUpdate, m) {
     play_far_fall_sound(m);
 
     /* clang-format off */
@@ -2099,6 +2100,7 @@ s32 mario_execute_airborne_action(struct MarioState *m) {
         case ACT_VERTICAL_WIND:        cancel = act_vertical_wind(m);        break;
     }
     /* clang-format on */
+    }
 
     return cancel;
 }

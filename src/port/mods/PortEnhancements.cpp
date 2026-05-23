@@ -3,6 +3,7 @@
 #define INIT_EVENT_IDS
 
 #include "sm64.h"
+#include "game/mario.h"
 #include "game/level_update.h"
 #include "port/hooks/Events.h"
 #include "assets/bin/segment2.h"
@@ -105,6 +106,22 @@ void PortEnhancements_Init() {
         FlyingTripleJumpLaunch* ev = (FlyingTripleJumpLaunch*)event;
         *ev->launchVelocity = 246.0f;
     });
+    REGISTER_LISTENER(MarioAirborneActionUpdate, EVENT_PRIORITY_NORMAL, [](IEvent* event) {
+        if (CVarGetInteger("gCheats.InfiniteAirJumps", 0) == 0) {
+            return;
+        }
+        MarioAirborneActionUpdate* ev = (MarioAirborneActionUpdate*)event;
+        struct MarioState* m = ev->m;
+        if ((m->input & INPUT_A_PRESSED)
+                && !(m->input & INPUT_Z_DOWN)
+                && !(m->action & ACT_FLAG_INVULNERABLE)
+                && !(m->action & ACT_FLAG_SWIMMING_OR_FLYING)
+                && m->action != ACT_GROUND_POUND
+                && m->action != ACT_FLYING_TRIPLE_JUMP) {
+            set_mario_action(m, ACT_JUMP, 0);
+            event->cancelled = true;
+        }
+    });
 
     static bool sHighJumpActive = false;
     static f32 sHighJumpStartHeight = 0.0f;
@@ -168,6 +185,7 @@ void PortEnhancements_Register() {
     REGISTER_EVENT(FlyingTripleJumpLaunch);
     REGISTER_EVENT(MarioHighJumpLaunch);
     REGISTER_EVENT(MarioHighJumpFallHeight);
+    REGISTER_EVENT(MarioAirborneActionUpdate);
 
     // Register Rando Events
     REGISTER_EVENT(ItemCollected);
