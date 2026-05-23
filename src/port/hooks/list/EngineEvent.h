@@ -11,6 +11,8 @@ DEFINE_EVENT(RenderPauseCourseOptions,
     bool* render;
 );
 
+DEFINE_EVENT(RenderSkybox);
+
 DEFINE_EVENT(LevelScriptCallLoop,
     LevelScriptFunction* func;
     int16_t* arg;

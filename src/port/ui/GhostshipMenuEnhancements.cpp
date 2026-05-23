@@ -37,6 +37,13 @@ void GhostshipMenu::AddMenuEnhancements() {
             "Toggle between standard assets and alternate assets. Usually mods will indicate if "
             "this setting has to be used or not."));
 
+    AddWidget(path, "Rendering", WIDGET_SEPARATOR_TEXT);
+
+    AddWidget(path, "Disable Skybox", WIDGET_CVAR_CHECKBOX)
+        .CVar(CVAR_ENHANCEMENT("DisableSkybox"))
+        .RaceDisable(false)
+        .Options(CheckboxOptions().Tooltip("Disables the background skybox, leaving a solid color behind the level geometry."));
+
     AddWidget(path, "Game", WIDGET_SEPARATOR_TEXT);
 
     AddWidget(path, "Disable Draw Distance", WIDGET_CVAR_CHECKBOX)

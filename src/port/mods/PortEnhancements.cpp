@@ -77,6 +77,12 @@ void PortEnhancements_Init() {
         RenderPauseCourseOptions* ev = (RenderPauseCourseOptions*)event;
         *ev->render = true;
     });
+    REGISTER_LISTENER(RenderSkybox, EVENT_PRIORITY_NORMAL, [](IEvent* event) {
+        if (CVarGetInteger("gEnhancements.DisableSkybox", 0) == 0) {
+            return;
+        }
+        event->cancelled = true;
+    });
 
     REGISTER_LISTENER(LevelInitFromSaveFile, EVENT_PRIORITY_NORMAL, [](IEvent* event) {
         if (CVarGetInteger("gEnhancements.DisableLakituCutscene", 0)) {
@@ -132,6 +138,7 @@ void PortEnhancements_Register() {
     REGISTER_EVENT(EntityDistanceRender);
     REGISTER_EVENT(LevelInitFromSaveFile);
     REGISTER_EVENT(RenderPauseCourseOptions);
+    REGISTER_EVENT(RenderSkybox);
 
     // Register player events
     REGISTER_EVENT(PlayerHealthChange);
