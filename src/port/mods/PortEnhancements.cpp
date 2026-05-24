@@ -8,6 +8,7 @@
 #include "assets/bin/segment2.h"
 #include "port/Rando/Rando.h"
 #include "port/ShipUtils.h"
+#include "port/mods/Rewind.h"
 
 uint8_t textRand[] = { 0x1B, 0x0A, 0x17, 0x0D, 0xFF };
 uint8_t textMarioRando[] = { 0x1B, 0x0A, 0x17, 0x0D, 0x18, 0x16, 0x12, 0x23, 0x0E, 0x1B, 0xFF };
@@ -117,6 +118,8 @@ void PortEnhancements_Init() {
 
     REGISTER_LISTENER(EntityDistanceLoad, EVENT_PRIORITY_NORMAL, OnDistanceFunc);
     REGISTER_LISTENER(EntityDistanceRender, EVENT_PRIORITY_NORMAL, OnDistanceFunc);
+
+    Rewind::Init();
 }
 
 void PortEnhancements_Register() {
@@ -142,6 +145,8 @@ void PortEnhancements_Register() {
     REGISTER_EVENT(SetTripleJumpAction);
     REGISTER_EVENT(FlyingActionUpdate);
     REGISTER_EVENT(FlyingTripleJumpLaunch);
+    REGISTER_EVENT(MarioActionDispatch);
+    REGISTER_EVENT(MarioPostFrame);
 
     // Register Rando Events
     REGISTER_EVENT(ItemCollected);

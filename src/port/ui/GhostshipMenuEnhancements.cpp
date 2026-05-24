@@ -185,6 +185,12 @@ void GhostshipMenu::AddMenuEnhancements() {
         .CVar(CVAR_CHEAT("FlyingTripleJumpHighLaunch"))
         .RaceDisable(false)
         .Options(CheckboxOptions().Tooltip("Flying triple jump launches 3x higher than normal."));
+    AddWidget(path, "Rewind (Braid)", WIDGET_CVAR_CHECKBOX)
+        .CVar(CVAR_CHEAT("Rewind"))
+        .RaceDisable(false)
+        .Options(CheckboxOptions().Tooltip("Hold Backspace to rewind Mario through the last ~5 seconds of motion "
+                                           "while the world keeps moving forward. Damage taken while rewinding "
+                                           "is applied when you release."));
 }
 
 } // namespace GhostshipGui

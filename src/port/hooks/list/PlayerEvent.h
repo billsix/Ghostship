@@ -58,6 +58,14 @@ DEFINE_EVENT(FlyingTripleJumpLaunch,
     f32* launchVelocity;
 );
 
+DEFINE_EVENT(MarioActionDispatch,
+    struct MarioState* m;
+);
+
+DEFINE_EVENT(MarioPostFrame,
+    struct MarioState* m;
+);
+
 DEFINE_EVENT(ItemCollected,
     int16_t type;
     struct MarioState* marioState;

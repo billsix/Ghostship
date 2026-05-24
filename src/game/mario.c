@@ -1729,6 +1729,7 @@ s32 execute_mario_action(UNUSED struct Object *o) {
         // The function can loop through many action shifts in one frame,
         // which can lead to unexpected sub-frame behavior. Could potentially hang
         // if a loop of actions were found, but there has not been a situation found.
+        CALL_CANCELLABLE_EVENT(MarioActionDispatch, gMarioState) {
         while (inLoop) {
             switch (gMarioState->action & ACT_GROUP_MASK) {
                 case ACT_GROUP_STATIONARY:
@@ -1760,6 +1761,7 @@ s32 execute_mario_action(UNUSED struct Object *o) {
                     break;
             }
         }
+        }
 
         sink_mario_in_quicksand(gMarioState);
         squish_mario_model(gMarioState);
@@ -1789,6 +1791,8 @@ s32 execute_mario_action(UNUSED struct Object *o) {
 #if ENABLE_RUMBLE
         func_sh_8025574C();
 #endif
+
+        CALL_EVENT(MarioPostFrame, gMarioState);
 
         return gMarioState->particleFlags;
     }
