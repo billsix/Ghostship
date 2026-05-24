@@ -185,6 +185,18 @@ void GhostshipMenu::AddMenuEnhancements() {
         .CVar(CVAR_CHEAT("FlyingTripleJumpHighLaunch"))
         .RaceDisable(false)
         .Options(CheckboxOptions().Tooltip("Flying triple jump launches 3x higher than normal."));
+    AddWidget(path, "Gravity Scale", WIDGET_CVAR_SLIDER_FLOAT)
+        .CVar(CVAR_CHEAT("GravityScale"))
+        .RaceDisable(false)
+        .Options(FloatSliderOptions()
+                     .Tooltip("Scales Mario's gravity. 1.0 is vanilla. Below 1.0 = Moon gravity; "
+                              "above 1.0 = Jupiter (Mario may clip through thin floors). "
+                              "Negative values invert gravity so falling sends Mario skyward.")
+                     .Format("%.2f")
+                     .Step(0.05f)
+                     .Min(-2.0f)
+                     .Max(4.0f)
+                     .DefaultValue(1.0f));
 }
 
 } // namespace GhostshipGui

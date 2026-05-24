@@ -105,6 +105,14 @@ void PortEnhancements_Init() {
         FlyingTripleJumpLaunch* ev = (FlyingTripleJumpLaunch*)event;
         *ev->launchVelocity = 246.0f;
     });
+    REGISTER_LISTENER(MarioGravityScale, EVENT_PRIORITY_NORMAL, [](IEvent* event) {
+        f32 scale = CVarGetFloat("gCheats.GravityScale", 1.0f);
+        if (scale == 1.0f) {
+            return;
+        }
+        MarioGravityScale* ev = (MarioGravityScale*)event;
+        *ev->scale = scale;
+    });
 
     auto OnDistanceFunc = [](IEvent* event) {
         if (CVarGetInteger("gEnhancements.DisableDrawDistance", 0) == 0) {
@@ -142,6 +150,7 @@ void PortEnhancements_Register() {
     REGISTER_EVENT(SetTripleJumpAction);
     REGISTER_EVENT(FlyingActionUpdate);
     REGISTER_EVENT(FlyingTripleJumpLaunch);
+    REGISTER_EVENT(MarioGravityScale);
 
     // Register Rando Events
     REGISTER_EVENT(ItemCollected);

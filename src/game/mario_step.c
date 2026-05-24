@@ -8,6 +8,7 @@
 #include "game_init.h"
 #include "interaction.h"
 #include "mario_step.h"
+#include "port/hooks/list/PlayerEvent.h"
 
 static s16 sMovingSandSpeeds[] = { 12, 8, 4, 0 };
 
@@ -533,6 +534,7 @@ u32 should_strengthen_gravity_for_jump_ascent(struct MarioState *m) {
 }
 
 void apply_gravity(struct MarioState *m) {
+    f32 yVelBefore = m->vel[1];
     if (m->action == ACT_TWIRLING && m->vel[1] < 0.0f) {
         apply_twirl_gravity(m);
     } else if (m->action == ACT_SHOT_FROM_CANNON) {
@@ -577,6 +579,12 @@ void apply_gravity(struct MarioState *m) {
         if (m->vel[1] < -75.0f) {
             m->vel[1] = -75.0f;
         }
+    }
+
+    f32 gravityScale = 1.0f;
+    CALL_EVENT(MarioGravityScale, m, &gravityScale);
+    if (gravityScale != 1.0f) {
+        m->vel[1] = yVelBefore + (m->vel[1] - yVelBefore) * gravityScale;
     }
 }
 
